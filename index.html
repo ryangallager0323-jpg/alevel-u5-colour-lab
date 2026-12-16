@@ -16,7 +16,10 @@
         <span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 32 32" fill="none"><rect x="3" y="17" width="7" height="7" rx="1.6" fill="#f5c677"/><rect x="12.5" y="17" width="7" height="7" rx="1.6" fill="#f5c677"/><rect x="22" y="17" width="7" height="7" rx="1.6" fill="#f5c677"/><rect x="8" y="5" width="7" height="7" rx="1.6" fill="#ef7e48"/><rect x="17.5" y="5" width="7" height="7" rx="1.6" fill="#ef7e48"/></svg></span>
         <span class="brand-text"><span class="brand-name">Colour Lab</span><span class="brand-sub">Edexcel IAL · Unit 5 · Retrieval practice</span></span>
       </a>
-      <div class="course-tag"><i></i> Edexcel IAL Chemistry · Unit 5</div>
+      <div class="top-actions">
+        <button class="mistake-top-button" id="openMistakes" type="button" title="Open your mistake book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M8 7h8M8 11h6"/></svg><span>Mistakes</span><span class="mistake-badge zero" id="mistakeBadge">0</span></button>
+        <div class="course-tag"><i></i> Edexcel IAL Chemistry · Unit 5</div>
+      </div>
     </header>
 
     <main>
@@ -86,6 +89,31 @@
         </section>
 
         <nav class="learning-path deck-nav" id="deckNav" aria-label="Choose another deck"></nav>
+      </div>
+
+      <div id="mistakeView" class="mistake-view" hidden>
+        <section class="hero mistake-hero" aria-labelledby="mistakeTitle">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="set-badge">Review</span>Your personal mistake book</p>
+            <h1 id="mistakeTitle">Mistake book.<br><em>Make it a strength.</em></h1>
+            <p class="hero-desc">Every incorrect answer is saved here with the wrong choice, the correct answer and the time. Cards move to Corrected once you get them right — and wrong answers always come back in the next round.</p>
+          </div>
+          <div class="mistake-stat-card" aria-label="Mistake totals">
+            <div class="mistake-stat"><span>Needs review</span><strong id="mistakeHeroActive">0</strong></div>
+            <div class="mistake-stat"><span>Corrected</span><strong id="mistakeHeroCorrected">0</strong></div>
+          </div>
+        </section>
+        <section class="mistake-book-panel" aria-label="Saved mistakes">
+          <div class="mistake-toolbar">
+            <div class="mistake-tabs" role="tablist" aria-label="Filter mistakes">
+              <button class="mistake-tab active" type="button" role="tab" aria-selected="true" data-mistake-filter="active">Needs review <span id="tabActiveCount">0</span></button>
+              <button class="mistake-tab" type="button" role="tab" aria-selected="false" data-mistake-filter="corrected">Corrected <span id="tabCorrectedCount">0</span></button>
+              <button class="mistake-tab" type="button" role="tab" aria-selected="false" data-mistake-filter="all">All saved <span id="tabAllCount">0</span></button>
+            </div>
+            <button class="secondary-button clear-mistakes-button" id="clearMistakes" type="button">Clear log</button>
+          </div>
+          <div id="mistakeList"></div>
+        </section>
       </div>
     </main>
 
